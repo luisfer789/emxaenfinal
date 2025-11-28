@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Configuración del sistema</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 750px;
+            margin: auto;
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 12px 20px;
+            background: linear-gradient(90deg, #4f7fff, #8a4bff);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Configuración del Sistema</h2>
+
+    <h3>Fuentes de Noticias</h3>
+    <label>URL de la Fuente</label>
+    <input type="text" placeholder="https://ejemplo.com/rss">
+
+    <label>Categoría</label>
+    <select>
+        <option>Deportes</option>
+        <option>Política</option>
+        <option>Tendencias</option>
+        <option>Espectáculos</option>
+    </select>
+
+    <button>Guardar Fuente</button>
+
+    <hr>
+
+    <h3>Credenciales</h3>
+    <label>API Key</label>
+    <input type="text" placeholder="Ingresa tu API key">
+
+    <label>Token</label>
+    <input type="text" placeholder="Token secreto">
+
+    <button>Guardar Credenciales</button>
+
+    <hr>
+
+    <h3>Opciones del Sistema</h3>
+    <label>Intervalo de actualización (minutos)</label>
+    <input type="number" min="1" value="10">
+
+    <label>Modo</label>
+    <select>
+        <option>Producción</option>
+        <option>Desarrollo</option>
+    </select>
+
+    <button>Guardar Configuración</button>
+
+</div>
+
+</body>
+</html>

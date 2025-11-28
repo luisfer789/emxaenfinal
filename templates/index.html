@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Noticias Perú</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #F5F6FA;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1A2B4C, #2E5CFF);
+            padding: 40px 20px;
+            color: white;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .admin-btn {
+            margin-top: 20px;
+            background: #E8F0FF;
+            color: #1A2B4C;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 20px;
+            margin-top: -25px;
+        }
+
+        .filter-btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: white;
+            border: 2px solid #2E5CFF;
+            color: #1A2B4C;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .filter-btn:hover {
+            background: #2E5CFF;
+            color: white;
+        }
+
+        /* Noticias Grid */
+        .news-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-source {
+            display: inline-block;
+            background: #E8F0FF;
+            color: #1A2B4C;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .news-title {
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: 700;
+            color: #1A2B4C;
+        }
+
+        .news-title:hover {
+            color: #2E5CFF;
+        }
+
+        /* 🔵 Botón "Ver más" */
+        .ver-mas-btn {
+            display: inline-block;
+            margin-top: 14px;
+            background: #2E5CFF;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .ver-mas-btn:hover {
+            background: #1A2B4C;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>PE Portal de Noticias Perú</h1>
+        <p>Noticias en tiempo real de los principales medios peruanos e internacionales</p>
+        <a href="/admin" class="admin-btn">🔒 Acceso Administrador</a>
+        
+
+    </div>
+
+    <!-- Filtros -->
+    <div class="filters">
+        <button class="filter-btn">📰 Todas las Noticias</button>
+        <button class="filter-btn">📘 Diario Correo</button>
+        <button class="filter-btn">📗 Trome</button>
+        <button class="filter-btn">📕 RPP</button>
+        <button class="filter-btn">🌐 BBC News</button>
+        <button class="filter-btn">🔵 Reuters</button>
+        <button class="filter-btn">💻 TechCrunch</button>
+    </div>
+    
+
+    <!-- Contenedor noticias -->
+    <div class="news-container"></div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const container = document.querySelector(".news-container");
+
+    // Cargar todas al inicio
+    loadNews("/api/news");
+
+    // Eventos de botones
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    buttons[0].addEventListener("click", () => loadNews("/api/news")); 
+    buttons[1].addEventListener("click", () => loadNews("/api/news/diariocorreo"));
+    buttons[2].addEventListener("click", () => loadNews("/api/news/trome"));
+    buttons[3].addEventListener("click", () => loadNews("/api/news/rpp"));
+    buttons[4].addEventListener("click", () => loadNews("/api/news/bbc"));
+    buttons[5].addEventListener("click", () => loadNews("/api/news/reuters"));
+    buttons[6].addEventListener("click", () => loadNews("/api/news/techcrunch"));
+
+    // Función para cargar noticias dinámicamente
+    function loadNews(url) {
+
+        container.innerHTML = "<p style='text-align:center;'>Cargando noticias...</p>";
+
+        fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                container.innerHTML = "";
+
+                if (data.length === 0) {
+                    container.innerHTML = "<p>No hay noticias disponibles.</p>";
+                    return;
+                }
+
+                data.forEach(noticia => {
+                    const card = `
+                        <div class="news-card">
+                            <img src="${noticia.image}" class="news-img">
+                            <div class="news-content">
+                                <span class="news-source">${noticia.source}</span>
+                                <div class="news-title">${noticia.title}</div>
+
+                                <!-- Botón Ver más -->
+                                <a href="${noticia.link}" target="_blank" class="ver-mas-btn">
+                                    Ver más →
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += card;
+                });
+            })
+            .catch(() => {
+                container.innerHTML = "<p>Error cargando noticias.</p>";
+            });
+    }
+});
+    </script>
+
+</body>
+</html>
